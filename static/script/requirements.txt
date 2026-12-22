@@ -1,0 +1,14 @@
+# AMP-PepPI web server.
+# Pinned to the versions the model was fitted and verified under; XGBoost and
+# scikit-learn in particular change prediction output across minor versions.
+streamlit>=1.40
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+xgboost==3.5.0
+
+# Live ESM-2 encoding of target proteins.
+# CPU-only torch: the GPU wheels are ~2 GB and are not usable on Streamlit Cloud.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+transformers==5.17.0
