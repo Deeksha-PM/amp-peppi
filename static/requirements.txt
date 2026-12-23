@@ -1,0 +1,24 @@
+# AMP-PepPI web server.
+# Pinned to the versions the model was fitted and verified under; XGBoost and
+# scikit-learn in particular change prediction output across minor versions.
+streamlit>=1.40,<2
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+xgboost==3.5.0
+plotly
+matplotlib
+
+# Peptide descriptors (AAC, AC, CT, CTD, SSP, PHYS).
+biopython==1.86
+
+# Live ESM-2 encoding of target proteins outside the curated set.
+# CPU-only torch: the GPU wheels are ~2 GB and are not usable on Streamlit Cloud.
+# NOTE: esm2_t30_150M is ~600 MB of weights at float32, on top of the torch
+# runtime. Streamlit Community Cloud guarantees 690 MB and caps around 2.7 GB,
+# so this is expected to run throttled. Curated targets are served from the
+# shipped embedding cache and need none of this -- torch is imported lazily, so
+# the app still starts and scores curated targets if these fail to load.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+transformers==5.17.0
